@@ -19,7 +19,8 @@ This repository is my portfolio for WDD 331R: Advanced CSS. Each week I add new 
 - [Unit 4 - Container Queries](https://brynbing03.github.io/wdd331/unit-4/advanced/container-demo.html)
 - [Unit 4 - Sticky Layout](https://brynbing03.github.io/wdd331/unit-4/advanced/sticky-demo.html)
 - [Unit 5 - Typography Playground](https://brynbing03.github.io/wdd331/unit-5/index.html)
-- [Unit 6 - Meaningful Motion](unit-6/motion/index.html)
+- [Unit 6 - Meaningful Motion](https://brynbing03.github.io/wdd331/unit-6/motion/index.html)
+- [Unit 6 - Accessible SVG Icon System](https://brynbing03.github.io/wdd331/unit-6/motion/index.html)
 - [My Resume](https://brynbing03.github.io/wdd331/resume.html)
 - [Contact Me](https://brynbing03.github.io/wdd331/contact.html)
 
@@ -40,7 +41,8 @@ css/
 ├── components/
 │   ├── cards.css
 │   ├── theme-toggle.css
-│   └── effects.css
+│   ├── effects.css
+│   └── icons.css
 ├── utilities/
 │   └── utilities.css
 ├── resume.css
@@ -125,6 +127,58 @@ I cleaned up some of my older spacing and font tokens and updated the CSS files 
 I also kept tokens that were still being used or had different values that affected the layout.
 
 This helped make my token files more organized and easier to understand without changing the overall design of my portfolio.
+
+## Meaningful Motion - Unit 6
+
+For Unit 6, I created an Activity Dashboard to practice CSS transitions and animations.
+
+I wanted the animations to make the page feel more interactive without being too distracting.
+
+My dashboard includes:
+
+- Hover transitions on navigation links
+- Button hover effects
+- Cards that lift slightly when hovered over
+- A pulsing live status badge
+- Scroll-driven card animations
+- Keyboard focus styles
+- Reduced-motion support
+- Light and dark mode support
+
+I used `prefers-reduced-motion` to turn off unnecessary animations for users who prefer less movement.
+
+## Accessible SVG Icon System - Unit 6
+
+For this assignment, I added reusable SVG icons to my existing Activity Dashboard instead of creating a whole new page.
+
+I used Lucide icons and created a hidden SVG sprite at the beginning of the body. Each icon has its own symbol that can be reused with the `use` element.
+
+### Icons Used
+
+- House - Home navigation link
+- Mail - Contact navigation link
+- Plus - New Project button
+- Archive - View Archive button
+- Download - Export Data button
+- Arrow Right - View work links on the cards
+
+I created a shared `icons.css` file in my components folder and imported it into `main.css`.
+
+The icons use `currentColor` so they automatically match the color of their parent element. This also allows them to work with my existing light and dark mode colors.
+
+### Accessibility
+
+I used two different accessibility patterns for my icons.
+
+For icons that already have text next to them, I used `aria-hidden="true"` and `focusable="false"`. This keeps screen readers from reading unnecessary information.
+
+For the icon-only Export Data button, I added `aria-label="Export Data"` so screen readers can still tell what the button is for.
+
+I checked the dashboard in both light and dark mode using Chrome DevTools. The icons were visible in both modes, and I did not notice any contrast problems.
+
+I also checked the Export Data button in the Accessibility panel and confirmed that it had the correct accessible name, button role, and keyboard focus support.
+
+The dashboard action buttons are still demos and do not perform actual data operations.
 
 ## Build Tool
 
