@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Style Lab</title>
+    <link rel="stylesheet" href="styling-svg.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <span class="brand">svg / lab.</span>
+        <span class="tag">WDD 331R — Teaching Video 10</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">EXPLORING ADVANCED CSS</p>
+            <h1>SVG Style Lab<span>.</span></h1>
+            <p>Exploring how CSS controls the color, appearance,
+                and behavior of SVG graphics.</p>
+        </section>
+
+        <!-- Demo 1: Three styling channels -->
+        <section class="section">
+            <p class="eyebrow">01 / THE CASCADE</p>
+            <h2>Which style wins?</h2>
+            <p>Turn each styling channel on or off to see
+                how the CSS cascade works.</p>
+
+            <div class="lab-grid">
+
+                <div class="preview">
+                    <svg viewBox="0 0 100 100"
+                         role="img"
+                         aria-label="Circle demonstrating SVG styling">
+                        <circle id="demo-circle"
+                                class="css-fill"
+                                cx="50"
+                                cy="50"
+                                r="38"
+                                fill="#edc75f">
+                        </circle>
+                    </svg>
+
+                    <p class="small-label">ACTIVE WINNER</p>
+                    <strong id="winner" aria-live="polite">
+                        CSS Rule
+                    </strong>
+                </div>
+
+                <div class="controls">
+                    <label class="control">
+                        <input type="checkbox" id="attribute" checked>
+                        <div>
+                            <strong>Presentation attribute</strong>
+                            <code>fill="#edc75f"</code>
+                        </div>
+                        <span class="swatch yellow"></span>
+                    </label>
+
+                    <label class="control">
+                        <input type="checkbox" id="css-rule" checked>
+                        <div>
+                            <strong>CSS rule</strong>
+                            <code>fill: #729fce;</code>
+                        </div>
+                        <span class="swatch blue"></span>
+                    </label>
+
+                    <label class="control">
+                        <input type="checkbox" id="inline-style">
+                        <div>
+                            <strong>Inline style</strong>
+                            <code>style="fill: #79b894;"</code>
+                        </div>
+                        <span class="swatch green"></span>
+                    </label>
+
+                    <label class="control">
+                        <input type="checkbox" id="important">
+                        <div>
+                            <strong>!important</strong>
+                            <code>fill: #9472bc !important;</code>
+                        </div>
+                        <span class="swatch purple"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>Lowest to highest priority:</strong>
+                <p>Presentation attribute → CSS rule →
+                    Inline style → !important</p>
+            </div>
+        </section>
+
+        <!-- Demo 2: Specificity -->
+        <section class="section">
+            <p class="eyebrow">02 / SPECIFICITY</p>
+            <h2>The specificity surprise.</h2>
+            <p>Even a simple element selector can override
+                a presentation attribute.</p>
+
+            <div class="comparison">
+                <article class="example">
+                    <svg viewBox="0 0 100 100"
+                         aria-hidden="true">
+                        <rect x="15" y="15"
+                              width="70" height="70"
+                              rx="12" fill="#edc75f"/>
+                    </svg>
+
+                    <h3>HTML attribute</h3>
+                    <code>fill="#edc75f"</code>
+                    <p>No CSS rule applied.</p>
+                </article>
+
+                <article class="example">
+                    <svg viewBox="0 0 100 100"
+                         aria-hidden="true">
+                        <ellipse cx="50" cy="50"
+                                 rx="35" ry="35"
+                                 fill="#edc75f"/>
+                    </svg>
+
+                    <h3>Element selector</h3>
+                    <code>ellipse { fill: #d88da8; }</code>
+                    <p>The CSS rule wins.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Demo 3: currentColor -->
+        <section class="section">
+            <p class="eyebrow">03 / INHERITANCE</p>
+            <h2>One color. Everything updates.</h2>
+            <p>Hover over the buttons to see how SVG icons
+                inherit the parent's text color.</p>
+
+            <div class="button-demo">
+
+                <button class="demo-button favorite">
+                    <svg viewBox="0 0 24 24"
+                         class="icon outline-icon"
+                         aria-hidden="true">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0
+                        L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8
+                        L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                    </svg>
+                    Save favorite
+                </button>
+
+                <button class="demo-button featured">
+                    <svg viewBox="0 0 24 24"
+                         class="icon filled-icon"
+                         aria-hidden="true">
+                        <path d="m12 2 3.1 6.3 6.9 1-5 4.9
+                        1.2 6.9-6.2-3.3-6.2 3.3
+                        1.2-6.9-5-4.9 6.9-1Z"/>
+                    </svg>
+                    Featured
+                </button>
+
+                <button class="demo-button download">
+                    <svg viewBox="0 0 24 24"
+                         class="icon outline-icon"
+                         aria-hidden="true">
+                        <path d="M12 3v12m-5-5 5 5 5-5
+                        M4 16v5h16v-5"/>
+                    </svg>
+                    Download
+                </button>
+
+            </div>
+
+            <div class="code-grid">
+                <pre><code>/* Outline icon */
+.outline-icon {
+    fill: none;
+    stroke: currentColor;
+}</code></pre>
+
+                <pre><code>/* Filled icon */
+.filled-icon {
+    fill: currentColor;
+}</code></pre>
+            </div>
+
+            <div class="note">
+                <strong>Why is this useful?</strong>
+                <p>We only have to change the button's color.
+                    The SVG automatically updates without
+                    needing its own hover rule.</p>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="takeaways">
+            <p class="eyebrow">THE TAKEAWAY</p>
+            <h2>Keep your SVG styling simple.</h2>
+            <p>Use presentation attributes for defaults,
+                CSS for reusable styling, and currentColor
+                for icons that adapt to their surroundings.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <span>SVG Style Lab</span>
+        <span>Advanced CSS · Unit 6</span>
+    </footer>
+
+</body>
+</html>

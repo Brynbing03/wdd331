@@ -1,0 +1,390 @@
+
+:root {
+    --background: #f8f5ef;
+    --surface: #ffffff;
+    --text: #302d2e;
+    --muted: #70686b;
+    --accent: #d88da8;
+    --border: #e5ded8;
+
+    --yellow: #edc75f;
+    --blue: #729fce;
+    --green: #79b894;
+    --purple: #9472bc;
+}
+
+/* General page styling */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 6%;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.tag {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 24px 60px;
+}
+
+.hero {
+    padding: 65px 0 45px;
+}
+
+.eyebrow {
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+h1 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -4px;
+    margin: 16px 0;
+}
+
+h1 span {
+    color: var(--accent);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    letter-spacing: -1px;
+    margin: 8px 0;
+}
+
+h3 {
+    margin-bottom: 6px;
+}
+
+p {
+    color: var(--muted);
+}
+
+.hero > p:last-child {
+    max-width: 550px;
+    font-size: 1.1rem;
+}
+
+.section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: clamp(20px, 4vw, 36px);
+    margin-bottom: 24px;
+}
+
+.lab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--background);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.preview svg {
+    width: 160px;
+    height: 160px;
+}
+
+.small-label {
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 3px;
+}
+
+.controls {
+    display: grid;
+    gap: 10px;
+}
+
+.control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.control:hover {
+    background: var(--background);
+}
+
+.control div {
+    flex: 1;
+}
+
+.control strong {
+    display: block;
+    font-size: 0.9rem;
+}
+
+input[type="checkbox"] {
+    accent-color: #a54f71;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+code {
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+}
+
+.swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.yellow { background: var(--yellow); }
+.blue { background: var(--blue); }
+.green { background: var(--green); }
+.purple { background: var(--purple); }
+
+.note {
+    margin-top: 24px;
+    padding: 15px 20px;
+    background: #fcf3df;
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+}
+
+.note p {
+    margin: 4px 0 0;
+}
+
+.comparison,
+.code-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.example {
+    padding: 24px 15px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.example svg {
+    width: 100px;
+    height: 100px;
+}
+
+.example p {
+    font-size: 0.85rem;
+}
+
+.button-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 35px 20px;
+    margin-top: 24px;
+    background: var(--background);
+    border-radius: 12px;
+}
+
+.demo-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #50474b;
+    transition: color 250ms ease;
+}
+
+pre {
+    background: #302d2e;
+    color: #f5e9d8;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 0;
+}
+
+.takeaways {
+    padding: 30px;
+    background: #f2dce5;
+    border-radius: 16px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px 6%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+
+/* ==================================
+   DEMO 1: THE THREE STYLING CHANNELS
+   ================================== */
+
+/* The CSS class wins over the presentation
+   attribute because authored CSS has higher
+   cascade priority. */
+
+.css-fill {
+    fill: #729fce;
+}
+
+/* A normal inline style wins over the
+   class rule above.
+
+   However, this important declaration
+   wins over a normal inline style. */
+
+.force-fill {
+    fill: #9472bc !important;
+}
+
+#demo-circle {
+    transition: fill 250ms ease;
+}
+
+
+/* ==================================
+   DEMO 2: THE SPECIFICITY SURPRISE
+   ================================== */
+
+/* Even a basic element selector wins over
+   the presentation attribute.
+
+   Presentation attributes have zero
+   specificity and lower cascade priority. */
+
+ellipse {
+    fill: #d88da8;
+}
+
+
+/* ==================================
+   DEMO 3: CURRENTCOLOR
+   ================================== */
+
+.icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* Stroke inherits the icon's current color,
+   which comes from the parent button. */
+
+.outline-icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Fill can also use currentColor. */
+
+.filled-icon {
+    fill: currentColor;
+}
+
+/* Only the parent button's color changes.
+   The SVG icons update automatically. */
+
+.favorite:hover,
+.favorite:focus-visible {
+    color: #b33b70;
+}
+
+.featured:hover,
+.featured:focus-visible {
+    color: #997017;
+}
+
+.download:hover,
+.download:focus-visible {
+    color: #39795c;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #a54f71;
+    outline-offset: 4px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+    .lab-grid,
+    .comparison,
+    .code-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+}
+
+/* Accessibility: respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    #demo-circle,
+    .demo-button {
+        transition: none;
+    }
+}
